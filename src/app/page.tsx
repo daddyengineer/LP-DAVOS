@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DelegationCta } from "@/components/DelegationCta";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteChrome } from "@/components/SiteChrome";
 import {
@@ -9,6 +10,7 @@ import {
   closingCta,
   delegations,
   facts,
+  faq,
   fleet,
   footer,
   hero,
@@ -28,6 +30,7 @@ const whatsappHref = "https://wa.me/33603815234";
 export default function Home() {
   return (
     <div className={styles.page}>
+      <JsonLd />
       <SiteChrome />
       <main id="main">
         <section className={styles.hero}>
@@ -74,12 +77,14 @@ export default function Home() {
               <h2 id="facts-heading" className={styles.h2}>
                 {facts.heading}
               </h2>
-              {facts.items.map((item) => (
-                <div key={item.label} className={styles.factRow}>
-                  <p className={styles.factLabel}>{item.label}</p>
-                  <p className={styles.factValue}>{item.value}</p>
-                </div>
-              ))}
+              <dl className={styles.factsList}>
+                {facts.items.map((item) => (
+                  <div key={item.label} className={styles.factRow}>
+                    <dt className={styles.factLabel}>{item.label}</dt>
+                    <dd className={styles.factValue}>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
@@ -292,7 +297,7 @@ export default function Home() {
 
         <section id="faq" className={`${styles.section} ${styles.faqBand}`}>
           <div className={styles.faqInner}>
-            <h2 className={styles.h2}>Frequently asked questions</h2>
+            <h2 className={styles.h2}>{faq.heading}</h2>
             <FaqAccordion />
           </div>
         </section>

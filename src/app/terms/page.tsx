@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { unpublishedLegal } from "@/content";
 import styles from "../landing.module.css";
+
+export const metadata: Metadata = {
+  title: unpublishedLegal.terms,
+  robots: { index: false, follow: false },
+};
 
 export default function TermsPage() {
   return (

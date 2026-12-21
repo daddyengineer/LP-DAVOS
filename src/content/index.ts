@@ -33,6 +33,18 @@ export const site = {
   },
 } as const;
 
+export const seo = {
+  title: "Mercedes V-Class Chauffeur Davos, 18–22 Jan 2027 | TICAR",
+  description:
+    "Dedicated Mercedes V-Class and chauffeur for delegations in Davos, 18–22 January 2027. Min. 3 days, full-week packages, Zurich & Geneva airport transfers.",
+  ogImage: {
+    src: "/images/v-class.png",
+    alt: "Black Mercedes V-Class in winter mountain scenery",
+    width: 1080,
+    height: 1350,
+  },
+} as const;
+
 export const anchors = {
   packages: "#packages",
   prices: "#prices",

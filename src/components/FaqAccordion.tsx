@@ -17,16 +17,18 @@ export function FaqAccordion() {
             key={item.question}
             className={`${styles.faqItem} ${open ? styles.faqItemOpen : ""}`}
           >
-            <button
-              className={styles.faqButton}
-              type="button"
-              aria-expanded={open}
-              aria-controls={panelId}
-              onClick={() => setOpenIndex(open ? -1 : index)}
-            >
-              <span>{item.question}</span>
-              <span aria-hidden="true">{open ? "–" : "+"}</span>
-            </button>
+            <h3 className={styles.faqQuestion}>
+              <button
+                className={styles.faqButton}
+                type="button"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpenIndex(open ? -1 : index)}
+              >
+                <span>{item.question}</span>
+                <span aria-hidden="true">{open ? "–" : "+"}</span>
+              </button>
+            </h3>
             <p
               id={panelId}
               className={`${styles.faqAnswer} ${open ? "" : styles.faqAnswerClosed}`}

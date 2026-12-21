@@ -233,6 +233,10 @@
   padding: var(--facts-card-pad);
 }
 
+.factsList {
+  margin: 0;
+}
+
 .h2 {
   margin: 0 0 var(--space-6);
   color: var(--color-navy);
@@ -265,6 +269,11 @@
   margin: 0;
   color: var(--color-text);
   font-size: var(--text-base);
+}
+
+.factValue,
+.factLabel {
+  margin-inline: 0;
 }
 
 .packages {
@@ -662,6 +671,7 @@
 }
 
 .faqItem {
+  position: relative;
   border: var(--border-hairline) solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-white);
@@ -669,6 +679,12 @@
 
 .faqItemOpen {
   background: var(--color-surface-faq-open);
+}
+
+.faqQuestion {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .faqButton {
@@ -696,7 +712,15 @@
 }
 
 .faqAnswerClosed {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .closing {
@@ -1018,6 +1042,66 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+@media (max-width: 1023px) {
+  .urgency {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .nav {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .hero {
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+
+  .heroInner {
+    gap: 10px;
+  }
+
+  .kicker {
+    margin-bottom: 8px;
+  }
+
+  .h1 {
+    margin-bottom: 8px;
+    font-size: 26px;
+  }
+
+  .h1Date {
+    font-size: 22px;
+  }
+
+  .subhead {
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .heroCtas {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .heroCtas .btn {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .trust {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .illustration {
+    height: 184px;
+  }
 }
 
 @media (min-width: 1024px) {
