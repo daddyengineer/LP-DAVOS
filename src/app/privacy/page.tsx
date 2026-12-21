@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackingRoot } from "@/components/TrackingRoot";
 import { unpublishedLegal } from "@/content";
 import styles from "../landing.module.css";
 
@@ -16,6 +17,7 @@ export default function PrivacyPage() {
       <p>
         <Link href="/">Back to the landing page</Link>
       </p>
+      <TrackingRoot />
     </main>
   );
 }

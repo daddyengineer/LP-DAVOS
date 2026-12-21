@@ -5,6 +5,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteChrome } from "@/components/SiteChrome";
+import { TrackingRoot } from "@/components/TrackingRoot";
 import {
   anchors,
   closingCta,
@@ -70,6 +71,8 @@ export default function Home() {
             ) : null}
           </div>
         </section>
+
+        <TrackingRoot />
 
         <section className={styles.factsBand} aria-labelledby="facts-heading">
           <div className={styles.sectionInner}>

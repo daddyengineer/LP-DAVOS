@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { countries } from "@/content/countries";
 import { quoteForm } from "@/content";
+import { trackEvent } from "@/lib/tracking";
 import styles from "@/app/landing.module.css";
 
 type ServiceId = (typeof quoteForm.services)[number]["id"];
@@ -77,6 +78,7 @@ export function QuoteForm() {
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("");
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const markDelegation = () => {
@@ -95,11 +97,19 @@ export function QuoteForm() {
     [form.services],
   );
 
+  function markStarted() {
+    if (started) return;
+    setStarted(true);
+    trackEvent("quote_form_start");
+  }
+
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
+    markStarted();
     setForm((current) => ({ ...current, [key]: value }));
   }
 
   function toggleService(id: ServiceId) {
+    markStarted();
     setForm((current) => ({
       ...current,
       services: current.services.includes(id)
@@ -168,6 +178,7 @@ export function QuoteForm() {
     if (validateStep1()) {
       setStep(2);
       setStatus("");
+      trackEvent("quote_form_step_2");
     }
   }
 

@@ -33,6 +33,17 @@ export const site = {
   },
 } as const;
 
+export const consentCopy = {
+  version: "2026-12-21",
+  title: "Cookies for analytics and ads",
+  body: "Analytics and ads stay off unless you accept. Rejecting still lets you request a quote.",
+  accept: "Accept",
+  reject: "Reject",
+  settings: "Cookie settings",
+  cookiePolicy: "Cookie Policy",
+  privacyPolicy: "Privacy Policy",
+} as const;
+
 export const seo = {
   title: "Mercedes V-Class Chauffeur Davos, 18–22 Jan 2027 | TICAR",
   description:
