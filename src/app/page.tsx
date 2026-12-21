@@ -294,7 +294,7 @@ export default function Home() {
           <div className={styles.quoteInner}>
             <h2 className={styles.h2}>{quoteForm.heading}</h2>
             <p className={styles.quoteIntro}>{quoteForm.intro}</p>
-            <QuoteForm />
+            <QuoteForm turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ""} />
           </div>
         </section>
 

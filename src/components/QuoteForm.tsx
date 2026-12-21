@@ -73,12 +73,14 @@ function daysBetween(start: string, end: string) {
   return Math.round((endDate.getTime() - startDate.getTime()) / 86400000) + 1;
 }
 
-export function QuoteForm() {
+export function QuoteForm({ turnstileSiteKey = "" }: { turnstileSiteKey?: string }) {
   const [step, setStep] = useState<1 | 2>(1);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("");
   const [started, setStarted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   useEffect(() => {
     const markDelegation = () => {
@@ -91,6 +93,34 @@ export function QuoteForm() {
     window.addEventListener("ticar:delegation", markDelegation);
     return () => window.removeEventListener("ticar:delegation", markDelegation);
   }, []);
+
+  useEffect(() => {
+    if (!turnstileSiteKey) return;
+    const existing = document.querySelector('script[src="https://challenges.cloudflare.com/turnstile/v0/api.js"]');
+    if (!existing) {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    const timer = window.setInterval(() => {
+      const turnstile = (
+        window as Window & {
+          turnstile?: {
+            render: (element: string, options: { sitekey: string; callback: (token: string) => void }) => void;
+          };
+        }
+      ).turnstile;
+      const mount = document.getElementById("turnstile-widget");
+      if (!turnstile || !mount || mount.childElementCount > 0) return;
+      turnstile.render("#turnstile-widget", {
+        sitekey: turnstileSiteKey,
+        callback: (token) => setTurnstileToken(token),
+      });
+      window.clearInterval(timer);
+    }, 200);
+    return () => window.clearInterval(timer);
+  }, [turnstileSiteKey, step]);
 
   const needsDisposal = useMemo(
     () => form.services.includes("daily") || form.services.includes("full-week"),
@@ -182,10 +212,41 @@ export function QuoteForm() {
     }
   }
 
-  function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (!validateStep2()) return;
-    setStatus(quoteForm.unavailable);
+    setSubmitting(true);
+    setStatus("");
+    const params = new URLSearchParams(window.location.search);
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          turnstileToken,
+          utmSource: params.get("utm_source") ?? "",
+          utmMedium: params.get("utm_medium") ?? "",
+          utmCampaign: params.get("utm_campaign") ?? "",
+          utmContent: params.get("utm_content") ?? "",
+          utmTerm: params.get("utm_term") ?? "",
+          gclid: params.get("gclid") ?? "",
+          landingPath: window.location.pathname,
+          referrer: document.referrer,
+        }),
+      });
+      const data = (await response.json()) as { delivered?: boolean; message?: string };
+      if (data.delivered) {
+        setStatus(data.message || quoteForm.received);
+        trackEvent("quote_form_submit");
+      } else {
+        setStatus(data.message || quoteForm.unavailable);
+      }
+    } catch {
+      setStatus(quoteForm.submitError);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -496,6 +557,7 @@ export function QuoteForm() {
               onChange={(event) => update("honeypot", event.target.value)}
             />
           </div>
+          {turnstileSiteKey ? <div id="turnstile-widget" /> : null}
           <div className={styles.formActions}>
             <button
               className={`${styles.btn} ${styles.btnOutline}`}
@@ -507,7 +569,7 @@ export function QuoteForm() {
             >
               {quoteForm.backLabel}
             </button>
-            <button className={`${styles.btn} ${styles.btnNavy}`} type="submit">
+            <button className={`${styles.btn} ${styles.btnNavy}`} type="submit" disabled={submitting}>
               {quoteForm.submitLabel}
             </button>
           </div>

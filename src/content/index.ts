@@ -466,6 +466,9 @@ export const quoteForm = {
     "No card details required. We reply with a written quote in CHF; your booking is confirmed by invoice.",
   unavailable:
     "This form is not connected to the quote inbox yet. Your details were not sent.",
+  received:
+    "Thank you. We received your request and will reply with a written quote in CHF within 2 hours.",
+  submitError: "Your details were not sent. Please try again.",
 } as const;
 
 export const faq = {
