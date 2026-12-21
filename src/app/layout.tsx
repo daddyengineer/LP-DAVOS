@@ -12,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: `${site.brand} · Davos ${site.event.label}`,
   description:
-    "TICAR executive chauffeur landing page scaffold. Prices are unpublished.",
+    "Dedicated Mercedes V-Class and chauffeur for delegations in Davos, 18–22 January 2027. Min. 3 days, full-week packages, Zurich & Geneva airport transfers.",
   robots: {
     index: false,
     follow: false,

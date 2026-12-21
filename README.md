@@ -2,9 +2,9 @@
 
 TICAR landing page for Davos, 18–22 January 2027.
 
-This repository currently contains the Next.js App Router scaffold, design tokens from Figma desktop `131:230` and mobile `141:242`, and a central content module. The landing page, form integrations, tracking, legal pages, and deploy are later work.
+This repository contains the Next.js App Router landing page for desktop 1440 and mobile 390, a two-step quote form, and unpublished legal routes. Form delivery, tracking, SEO extras, invoice generation, and deploy are later work.
 
-Prices in the frames are dummy and unpublished. Do not render CHF amounts until they are confirmed.
+Quote submit is not connected to Google Sheet, Telegram, Gmail, or Zoho yet. Privacy, Cookie, and Terms pages exist as unpublished placeholders.
 
 ## Scripts
 

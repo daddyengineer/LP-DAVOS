@@ -1,23 +1,22 @@
 /**
  * Central content for the TICAR Davos landing page.
- * Copy is taken from Figma desktop 131:230 and mobile 141:242.
- * Unresolved items stay flagged. Dummy prices are not stored here and must not be rendered.
+ * Frame copy comes from desktop 131:230 and mobile 141:242.
+ * Recorded build decisions override unresolved scaffold flags.
  */
 
 export const publication = {
-  prices: false,
-  permitFees: false,
-  depositAndBalance: false,
-  bookingDeadline: false,
-  quoteSla: false,
-  contacts: false,
+  prices: true,
+  permitFees: true,
+  depositAndBalance: true,
+  bookingDeadline: true,
+  quoteSla: true,
+  contacts: true,
   legalPages: false,
   sClassFleet: false,
-  howItWorks: false,
-  heroIllustration: false,
+  howItWorksDesktop: true,
+  howItWorksMobile: false,
+  heroIllustration: true,
 } as const;
-
-export type Publication = typeof publication;
 
 export const site = {
   brand: "TICAR",
@@ -32,11 +31,6 @@ export const site = {
     end: "2027-01-22",
     label: "18–22 January 2027",
   },
-  figma: {
-    fileKey: "A7jOnbSHG82LPFiUBH9zYx",
-    desktop: { nodeId: "131:230", name: "Desktop 1440 — v3 – Hero revisi" },
-    mobile: { nodeId: "141:242", name: "Mobile 390 — v5 – Hero ringkas" },
-  },
 } as const;
 
 export const anchors = {
@@ -50,12 +44,12 @@ export const anchors = {
 } as const;
 
 export const nav = {
-  desktopLinks: [
+  links: [
     { href: anchors.packages, label: "Packages" },
     { href: anchors.prices, label: "Prices" },
     { href: anchors.fleet, label: "Fleet" },
     { href: anchors.permits, label: "Permits" },
-    { href: anchors.howItWorks, label: "How it works", pendingDecision: true },
+    { href: anchors.howItWorks, label: "How it works", desktopOnly: true },
     { href: anchors.faq, label: "FAQ" },
   ],
   quoteCta: "Request a Quote",
@@ -64,94 +58,78 @@ export const nav = {
 } as const;
 
 export const urgency = {
-  desktop: "Davos, 18–22 January 2027 · Limited V-Class availability",
-  mobile: "Davos, 18–22 Jan 2027 · Limited V-Class availability",
-  bookingDeadlineNote:
-    "Booking deadline text is on the frames and remains unconfirmed. It is withheld until publication.bookingDeadline is true.",
+  desktop:
+    "Davos, 18–22 January 2027 · Limited V-Class availability · Book by 8 January 2027",
+  mobile:
+    "Davos, 18–22 Jan 2027 · Limited V-Class availability · Book by 8 Jan 2027",
 } as const;
 
 export const hero = {
   kicker: "TICAR · POWERED BY TRAVELKIF",
-  h1: {
-    lead: "Your Executive Van, Sedan & Chauffeur for Economic Forum.",
-    date: "18–22 January 2027",
-    status: "unresolved" as const,
-    note: "Desktop v3 and mobile v5 share this H1. The concept recommends a different H1. Do not treat either as final.",
-  },
-  subhead: {
-    status: "unresolved" as const,
-    desktop:
-      "Delegation Mobility, Engineered for Precision. Dedicated Mercedes V-Class and executive chauffeur allocations for US and Asian delegations, spanning Zurich and Geneva airport transfers, 3-day engagements, and full-week programs. Transparent written quotes; confirmed by invoice.",
-    mobile:
-      "Dedicated Mercedes V-Class & executive chauffeurs for US and Asian delegations — ZRH/GVA transfers, 3-day & full-week programs. Written CHF quotes; invoice payment.",
-    note: "Market copy still says US and Asian delegations. Project markets are United States, Singapore, and Western Europe. Replacement copy is not approved.",
-  },
-  trust: {
-    status: "unresolved" as const,
-    desktop:
-      "Powered by Travelkif · Written quotes in CHF · Permits itemized separately · Payment by invoice",
-    mobile: "Powered by Travelkif · CHF quotes · Payment by invoice",
-  },
+  h1Lead: "Your Executive Van, Sedan & Chauffeur for Economic Forum.",
+  h1Date: "18–22 January 2027",
+  subheadLead: "Delegation Mobility, Engineered for Precision.",
+  subhead:
+    "Dedicated Mercedes V-Class and executive chauffeur allocations for US and Asian delegations, spanning Zurich and Geneva airport transfers, 3-day engagements, and full-week programs. Transparent written quotes; confirmed by invoice.",
+  trust:
+    "Powered by Travelkif · Written quotes in CHF · Permits itemized separately · Payment by invoice",
   illustration: {
-    status: "pending-review" as const,
-    note: "Hero illustration includes WORLD ECONOMIC FORUM text. Do not ship until brand review.",
+    src: "/images/road-to-davos.png",
+    alt: "Road to Davos illustration for 18–22 January 2027",
+    width: 1728,
+    height: 910,
   },
+} as const;
+
+export const prices = {
+  daily: "CHF 1,350",
+  dailyLabel: "CHF 1,350 / day",
+  extraHour: "CHF 150",
+  extraKm: "CHF 3.50",
+  fullWeek: "CHF 7,900",
+  extraDay: "CHF 1,350",
+  zrh: "CHF 890",
+  gva: "CHF 1,750",
+  permitVehicle: "CHF 300",
+  permitChauffeur: "CHF 150",
 } as const;
 
 export const facts = {
   heading: "At a glance",
   items: [
     {
-      id: "event",
       label: "Event",
       value:
         "World Economic Forum Annual Meeting, Davos, Switzerland, 18–22 January 2027.",
-      containsUnpublishedPrice: false,
     },
     {
-      id: "vehicle",
       label: "Vehicle",
-      value: "Mercedes V-Class with chauffeur, up to 6–7 passengers.",
-      containsUnpublishedPrice: false,
-      claimsPending: true,
+      value: "Mercedes V-Class with chauffeur, up to 6 passengers.",
     },
     {
-      id: "minimum",
       label: "Minimum booking",
       value: "3 days for chauffeur-at-disposal.",
-      containsUnpublishedPrice: false,
     },
     {
-      id: "daily",
       label: "Daily chauffeur",
-      value: null,
-      containsUnpublishedPrice: true,
+      value: "CHF 1,350 per day (up to 12 hours, 100 km included).",
     },
     {
-      id: "full-week",
       label: "Full-week package (18–22 Jan)",
-      value: null,
-      containsUnpublishedPrice: true,
+      value: "CHF 7,900, incl. two Zurich Airport transfers.",
     },
     {
-      id: "transfers",
       label: "Airport transfers",
       value:
-        "Fixed one-way corridor allocations into Davos cover Zurich (ZRH, ~160 km, 2–2.5 hours) and Geneva (GVA, ~420 km, ~5 hours) under normal traffic conditions, and schedules should incorporate extra transit buffers during major event weeks.",
-      containsUnpublishedPrice: true,
-      note: "Frame copy also includes dummy transfer amounts. Those amounts are omitted until prices are published.",
+        "Fixed one-way corridor allocations into Davos cover Zurich (ZRH, ~160 km, 2–2.5 hours, CHF 890) and Geneva (GVA, ~420 km, ~5 hours, CHF 1,750) under normal traffic conditions, and schedules should incorporate extra transit buffers during major event weeks.",
     },
     {
-      id: "permits",
       label: "Davos permits",
-      value: "Billed separately.",
-      containsUnpublishedPrice: true,
+      value: "Billed separately, CHF 300 per vehicle and CHF 150 per chauffeur.",
     },
     {
-      id: "payment",
       label: "Payment",
       value: "Settlement is processed via wire transfer against an official invoice.",
-      containsUnpublishedPrice: false,
     },
   ],
 } as const;
@@ -159,7 +137,7 @@ export const facts = {
 export const packages = {
   heading: "Davos Packages, Built for Scale",
   footnote:
-    "All prices in CHF, per vehicle. Davos permits are billed separately. Extra hours, extra km and other airports are listed in your written quote. Your booking is confirmed by invoice.",
+    "All prices in CHF, per vehicle. Davos permits are billed separately: vehicle permit CHF 300 per vehicle and chauffeur permit CHF 150 per chauffeur. Extra hours, extra km and other airports are listed in your written quote. Your booking is confirmed by invoice.",
   cards: [
     {
       id: "daily",
@@ -170,7 +148,9 @@ export const packages = {
       inclusions: [
         "Minimum 3 days",
         "Up to 12 hours per day, 100 km per day included",
+        "Extra hours: CHF 150 per hour · Extra km: CHF 3.50 per km",
       ],
+      price: "CHF 1,350 / day",
       priceNote: "excl. permits",
       featured: false,
     },
@@ -185,7 +165,9 @@ export const packages = {
         "5 days (18–22 January) × up to 12 hours per day",
         "100 km per day included",
         "Includes 1 arrival transfer Zurich Airport → Davos and 1 departure transfer Davos → Zurich Airport",
+        "Optional extra day on 17 January: CHF 1,350",
       ],
+      price: "CHF 7,900",
       priceNote: "per vehicle, excl. permits",
       featured: true,
     },
@@ -195,53 +177,55 @@ export const packages = {
       title: "Zurich or Geneva Airport to Davos",
       lead: "Arrival Precision, Pre-Staged.",
       body: "V-Class corridor transfer with continuous flight telemetry and personal meet & greet at arrivals, eliminating terminal guesswork from minute one.",
-      inclusions: ["Return transfers: same price per direction"],
+      inclusions: [
+        "Zurich Airport to Davos: CHF 890 per vehicle, one way",
+        "Geneva Airport to Davos: CHF 1,750 per vehicle, one way",
+        "Return transfers: same price per direction",
+      ],
+      price: "from CHF 890",
       priceNote: "per vehicle, one way, excl. permits",
       featured: false,
-      claimsPending: ["flight tracking", "meet and greet"],
     },
   ],
 } as const;
 
 export const rateCard = {
-  heading: "Rate Card · CHF, Per V-Class Allocation",
+  heading: "Rate Card · CHF, Per V\u2011Class Allocation",
   columns: ["Service", "Price (CHF)", "Included", "Notes"] as const,
   rows: [
     {
-      id: "daily",
       service: "Daily chauffeur in Davos (min. 3 days)",
+      price: "1,350 / day",
       included: "Up to 12 h, 100 km per day",
-      notes: "Extra hour and extra km rates listed in the written quote",
+      notes: "Extra hour CHF 150; extra km CHF 3.50",
     },
     {
-      id: "full-week",
       service: "Full-week package, 18–22 January",
+      price: "7,900",
       included: "5 days × 12 h, 100 km/day, 2 ZRH transfers",
-      notes: "Optional extra day on 17 January",
+      notes: "Extra day 17 Jan +CHF 1,350",
     },
     {
-      id: "zrh",
       service: "Zurich Airport → Davos transfer",
+      price: "890 one way",
       included: "Meet & greet, flight tracking",
       notes: "Return same price",
-      claimsPending: true,
     },
     {
-      id: "gva",
       service: "Geneva Airport → Davos transfer",
+      price: "1,750 one way",
       included: "Meet & greet, flight tracking",
       notes: "Return same price",
-      claimsPending: true,
     },
     {
-      id: "vehicle-permit",
       service: "Davos vehicle permit",
+      price: "300 per vehicle",
       included: "–",
       notes: "Billed separately",
     },
     {
-      id: "chauffeur-permit",
       service: "Davos chauffeur permit",
+      price: "150 per chauffeur",
       included: "–",
       notes: "Billed separately",
     },
@@ -249,31 +233,21 @@ export const rateCard = {
 } as const;
 
 export const fleet = {
-  vClass: {
-    eyebrow: "FLEET",
-    heading: "Why the V-Class Leads",
-    bullets: [
-      "Space for up to 6–7 passengers",
-      "6 Medium Suitcases",
-      "Comfortable cabin for working or briefing between meetings",
-      "Winter-equipped for Alpine roads",
-      "Wi-Fi & water on board",
-    ],
-    claimsPending: true,
+  eyebrow: "FLEET",
+  heading: "Why the V-Class Leads",
+  image: {
+    src: "/images/v-class.png",
+    alt: "Black Mercedes V-Class in winter mountain scenery",
+    width: 1080,
+    height: 1350,
   },
-  sClass: {
-    eyebrow: "FLEET",
-    heading: "What Sets the S-Class Apart",
-    bullets: [
-      "Space for up to 3 passengers",
-      "2 Large Suitcases",
-      "Turn every gap between meetings into a solo sanctuary of focus and privacy.",
-      "Winter-equipped for Alpine roads",
-      "Water on board",
-    ],
-    pendingDecision: true,
-    photoShowsPlate: true,
-  },
+  bullets: [
+    "Space for up to 6 passengers",
+    "Up to 5 suitcases",
+    "Comfortable cabin for working or briefing between meetings",
+    "Winter-equipped for Alpine roads",
+    "Wi-Fi & water on board",
+  ],
 } as const;
 
 export const permits = {
@@ -281,23 +255,30 @@ export const permits = {
   lead: "Precision Access When Davos Locks Down.",
   body: "From 17 January (18:00) through 22 January (18:00), enforced security zones restrict uncredentialed vehicles; pre-aligned credentials, stickers, and staging plans keep your delegation moving on schedule.",
   bullets: [
-    "Davos permits are billed separately and itemized in your quote and invoice.",
+    "Davos permits are billed separately and itemized in your quote and invoice: vehicle permit CHF 300 per vehicle and chauffeur permit CHF 150 per chauffeur. We arrange the permits for you.",
     "A permit does not guarantee access to every security zone. Access depends on the badges and accreditation held by your delegation.",
     "Where access is restricted, your chauffeur drops you at the nearest permitted point agreed in advance.",
     "Participant badges and accreditation are issued only by the event organizer.",
   ],
-  arrangeClaimPending: true,
-  feesCardTitle: "Permit fees (billed separately)",
+  feesTitle: "Permit fees (billed separately)",
+  fees: [
+    { label: "Vehicle permit", value: "CHF 300 / vehicle" },
+    { label: "Chauffeur permit", value: "CHF 150 / chauffeur" },
+  ],
   feesNote: "Itemized in your quote and invoice.",
+  image: {
+    src: "/images/permits.png",
+    alt: "Davos vehicle permit placard and chauffeur permit badge",
+    width: 1344,
+    height: 756,
+  },
 } as const;
 
 export const howItWorks = {
-  pendingDecision: true,
-  desktopVisible: true,
-  mobileVisible: false,
   eyebrow: "HOW IT WORKS",
   heading: "Request a Quote → Quote → Invoice",
-  intro: "No card checkout. Every booking is confirmed by invoice and paid by bank transfer.",
+  intro:
+    "No card checkout. Every booking is confirmed by invoice and paid by bank transfer.",
   steps: [
     {
       n: 1,
@@ -307,20 +288,17 @@ export const howItWorks = {
     {
       n: 2,
       title: "Receive a written quote",
-      body: "A written quote in CHF, with the vehicle, schedule, extra-hour and extra-km rates, and Davos permits listed separately.",
-      slaPending: true,
+      body: "within 2 hours, in CHF, with the vehicle, schedule, extra-hour and extra-km rates, and Davos permits listed separately.",
     },
     {
       n: 3,
       title: "Confirm your quote.",
-      body: "We send an invoice. Payment is by bank transfer.",
-      depositPending: true,
+      body: "We send an invoice. Pay the 50% deposit by bank transfer to secure your V-Class.",
     },
     {
       n: 4,
       title: "Pay the balance",
-      body: "Pay the balance by bank transfer.",
-      dueDatePending: true,
+      body: "by bank transfer before 11 January 2027.",
     },
     {
       n: 5,
@@ -336,28 +314,47 @@ export const whyTicar = {
     {
       title: "Dedicated V-Class",
       body: "One vehicle and chauffeur for your group, never shared.",
-      claimsPending: true,
+      icon: "/icons/van.svg",
+      iconWidth: 32,
+      iconHeight: 32,
     },
     {
       title: "Built for international delegations",
       body: "Support for clients travelling from the US and Asia.",
-      status: "unresolved" as const,
+      icon: "/icons/globe.svg",
+      iconWidth: 32,
+      iconHeight: 32,
     },
     {
       title: "Clear pricing in CHF",
       body: "Written quotes with permits itemized separately.",
+      icon: "/icons/chf.svg",
+      iconWidth: 22,
+      iconHeight: 21,
+      framed: true,
     },
     {
       title: "Official invoicing",
       body: "Payment by bank transfer against invoice, suitable for companies and institutions.",
+      icon: "/icons/invoice.svg",
+      iconWidth: 32,
+      iconHeight: 32,
     },
     {
       title: "Experienced private transport operator in Europe",
       body: "Powered by Travelkif (Travel Kif SAS).",
+      icon: "/icons/lock.svg",
+      iconWidth: 22,
+      iconHeight: 22,
+      framed: true,
     },
     {
       title: "Discretion",
       body: "Your schedule and guest details stay confidential.",
+      icon: "/icons/discretion.svg",
+      iconWidth: 24,
+      iconHeight: 24,
+      framed: true,
     },
   ],
 } as const;
@@ -372,109 +369,152 @@ export const quoteForm = {
   heading: "Request your Davos Private Chauffeur quote",
   intro: "Tell us about your trip. We reply with a written quote in CHF.",
   step1Label: "Step 1 of 2 · About you & service",
+  step2Label: "Step 2 of 2 · Trip details",
   contactGroup: "1. Contact",
   serviceGroup: "2. Service",
+  travelGroup: "3. Travel details",
+  additionalGroup: "4. Additional",
   continueLabel: "Continue",
-  fields: [
-    { id: "fullName", label: "Full name *", required: true },
-    { id: "company", label: "Company / organization *", required: true },
-    { id: "jobTitle", label: "Job title", required: false },
-    { id: "country", label: "Country of organization *", required: true },
-    { id: "email", label: "Business email *", required: true },
-    { id: "phone", label: "Phone / WhatsApp *", required: true },
-  ],
+  backLabel: "Back",
+  submitLabel: "Request a Quote",
   contactChannels: ["Email", "WhatsApp", "Phone"] as const,
   services: [
-    "Daily chauffeur (min. 3 days)",
-    "Full-week package",
-    "Airport transfer",
-    "Multiple vehicles",
+    { id: "daily", label: "Daily chauffeur (min. 3 days)" },
+    { id: "full-week", label: "Full-week package" },
+    { id: "transfer", label: "Airport transfer" },
+    { id: "multiple", label: "Multiple vehicles" },
   ] as const,
+  airports: [
+    "Zurich (ZRH)",
+    "Geneva (GVA)",
+    "Other",
+    "Already in Davos",
+  ] as const,
+  languages: ["English", "French", "German", "Italian", "Spanish", "Other"] as const,
+  placeholders: {
+    fullName: "Jane Doe",
+    company: "Organization name",
+    jobTitle: "e.g. Executive Assistant, Travel Manager",
+    country: "Select country",
+    email: "name@company.com",
+    phone: "+1  ·  Phone number",
+    arrivalAirport: "Zurich (ZRH) / Geneva (GVA) / Other / Already in Davos",
+    arrivalDateTime: "dd/mm/yyyy  ·  hh:mm",
+    arrivalFlight: "e.g. LX 17 (for flight tracking)",
+    departure: "Airport  ·  dd/mm/yyyy  ·  Flight",
+    serviceDates: "Start date  →  End date (min. 3 days for disposal)",
+    number: "Number",
+    vClass: "1",
+    hotel: "e.g. Davos, Klosters, Bad Ragaz",
+    language: "Select",
+    notes: "Programme, special requests…",
+  },
+  labels: {
+    fullName: "Full name *",
+    company: "Company / organization *",
+    jobTitle: "Job title",
+    country: "Country of organization *",
+    email: "Business email *",
+    phone: "Phone / WhatsApp *",
+    channel: "Preferred contact channel",
+    services: "Service needed *",
+    arrivalAirport: "Arrival airport *",
+    arrivalDate: "Arrival date *",
+    arrivalTime: "Arrival time *",
+    arrivalFlight: "Arrival flight number",
+    departureAirport: "Departure airport",
+    departureDate: "Departure date",
+    departureFlight: "Departure flight number",
+    serviceStart: "Service start date *",
+    serviceEnd: "Service end date *",
+    delegationSize: "Delegation size (passengers) *",
+    suitcases: "Number of large suitcases",
+    vClass: "Number of V-Class needed *",
+    hotel: "Hotel / address in Davos or nearby",
+    language: "Preferred chauffeur language",
+    notes: "Additional notes",
+  },
+  permitNote:
+    "Davos permits (CHF 300 per vehicle, CHF 150 per chauffeur) are billed separately and will be itemized in your quote.",
+  privacyConsent:
+    "I agree that TICAR / Travel Kif SAS may process my data to respond to this request, as described in the Privacy Policy.",
+  marketingConsent: "Send me occasional updates and offers (optional).",
+  footnote:
+    "No card details required. We reply with a written quote in CHF; your booking is confirmed by invoice.",
+  unavailable:
+    "This form is not connected to the quote inbox yet. Your details were not sent.",
 } as const;
 
 export const faq = {
   heading: "Frequently asked questions",
   items: [
     {
-      id: "when",
       question:
         "When is the World Economic Forum Annual Meeting in Davos in 2027?",
       answer:
         "The Annual Meeting takes place in Davos, Switzerland, from 18 to 22 January 2027. Many delegations arrive on Sunday 17 January.",
-      containsUnpublishedPrice: false,
     },
     {
-      id: "vehicle",
       question: "Which vehicle do you provide?",
-      answer: null,
-      containsUnpublishedPrice: false,
+      answer:
+        "We provide a Mercedes V-Class with a professional chauffeur. Capacity is up to 6 passengers and up to 5 suitcases.",
     },
     {
-      id: "minimum",
       question: "What is the minimum booking?",
-      answer: null,
-      containsUnpublishedPrice: false,
+      answer:
+        "Chauffeur-at-disposal bookings have a minimum of 3 days. Single airport transfers can be booked separately.",
     },
     {
-      id: "cost",
       question: "How much does a V-Class chauffeur in Davos cost during the event?",
-      answer: null,
-      containsUnpublishedPrice: true,
+      answer:
+        "Daily chauffeur service costs CHF 1,350 per day, including up to 12 hours and 100 km. Extra hours are CHF 150 per hour and extra km CHF 3.50 per km. The full-week package (18–22 January) is CHF 7,900 and includes two Zurich Airport transfers. All prices are in CHF, per vehicle, excluding Davos permits.",
     },
     {
-      id: "permits",
       question: "What are Davos permits and are they included?",
-      answer: null,
-      containsUnpublishedPrice: true,
+      answer:
+        "During the event, vehicles and chauffeurs operating in Davos need permits. Permits are billed separately: CHF 300 per vehicle and CHF 150 per chauffeur. They are itemized in your quote and invoice. A permit does not guarantee entry into every security zone.",
     },
     {
-      id: "congress",
       question: "Can the chauffeur drop us directly at the Congress Centre?",
-      answer: null,
-      containsUnpublishedPrice: false,
+      answer:
+        "Access depends on security zones and the accreditation held by your delegation. Where access is restricted, your chauffeur uses the nearest permitted drop-off point agreed in advance. Participant badges are issued only by the event organizer.",
     },
     {
-      id: "transfer-cost",
       question: "How much is a transfer from Zurich or Geneva Airport to Davos?",
-      answer: null,
-      containsUnpublishedPrice: true,
+      answer:
+        "Zurich Airport to Davos is CHF 890 per vehicle, one way, about 160 km and typically 2 to 2.5 hours in normal conditions. Geneva Airport to Davos is CHF 1,750 per vehicle, one way, about 420 km and around 5 hours. During event week, snow, traffic and checkpoints can add time. Davos permits are billed separately.",
     },
     {
-      id: "advance",
       question: "How far in advance should we book?",
-      answer: null,
-      containsUnpublishedPrice: false,
+      answer:
+        "As early as possible. Vehicles and chauffeurs are in high demand during event week. Please send your request by 8 January 2027.",
     },
     {
-      id: "several",
       question: "Can you handle several vehicles for a delegation?",
-      answer: null,
-      containsUnpublishedPrice: false,
+      answer:
+        "Yes. Tell us your delegation size and programme, and we will prepare a proposal and a single invoice for multiple V-Class vehicles, subject to availability.",
     },
     {
-      id: "book-pay",
       question: "How do I book and pay?",
-      answer: null,
-      containsUnpublishedPrice: false,
+      answer:
+        "Send a quote request. We reply with a written quote in CHF within 2 hours. Once you accept it, we send an invoice: a 50% deposit by bank transfer confirms your booking, and the balance is due 7 days before the event, by 11 January 2027. There is no online card payment.",
     },
     {
-      id: "invoice",
       question: "Can we receive an invoice for our organization?",
-      answer: null,
-      containsUnpublishedPrice: false,
+      answer:
+        "Yes. Billing entity, billing address and any PO or invoice requirements are collected before the invoice is issued. They are not collected on this public quote form.",
     },
     {
-      id: "cancellation",
       question: "What is your cancellation policy?",
-      answer: null,
-      containsUnpublishedPrice: false,
-      legalPending: true,
+      answer:
+        "Cancellation is free until 7 days before the event. After that, the terms stated in your quote and invoice apply. Full cancellation terms will be published with the Terms & Cancellation page.",
     },
   ],
 } as const;
 
 export const closingCta = {
-  heading: "Secure your private transport for Economic Forum, 18–22 January 2027",
+  heading:
+    "Secure your private transport for Economic Forum, 18–22 January 2027",
   body: "Availability is limited during event week. Send your request today, receive a written quote in CHF, and confirm by invoice.",
   primary: "Request a Quote",
   secondary: "WhatsApp / SMS / Email",
@@ -489,41 +529,20 @@ export const footer = {
   ],
   entityLine:
     "TICAR, powered by Travelkif · Travel Kif SAS · SIREN 834 298 242 · TVA FR52834298242",
-  entityPendingKbisCheck: true,
+  contactLine:
+    "Contact: davos@ticar.com · US & CANADA +1 332 296 1375 · Whatsapp + 33 6 03 81 52 34",
   disclaimer:
     "TICAR is an independent transport provider, powered by Travel Kif, and is not affiliated with, endorsed by, or an official partner of the World Economic Forum.",
   contacts: {
-    confirmed: false,
     email: "davos@ticar.com",
     phoneUsCanada: "+1 332 296 1375",
     whatsapp: "+ 33 6 03 81 52 34",
-    note: "Frame contacts are not confirmed for go-live.",
   },
 } as const;
 
-export function getPublicFacts() {
-  return facts.items.filter((item) => !item.containsUnpublishedPrice && item.value);
-}
-
-export const content = {
-  publication,
-  site,
-  anchors,
-  nav,
-  urgency,
-  hero,
-  facts,
-  packages,
-  rateCard,
-  fleet,
-  permits,
-  howItWorks,
-  whyTicar,
-  delegations,
-  quoteForm,
-  faq,
-  closingCta,
-  footer,
+export const unpublishedLegal = {
+  privacy: "Privacy Policy",
+  cookies: "Cookie Policy",
+  terms: "Terms & Cancellation",
+  message: "This page is not published yet.",
 } as const;
-
-export type Content = typeof content;
