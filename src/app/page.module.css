@@ -1,0 +1,34 @@
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--section-y) var(--page-gutter);
+}
+
+.kicker {
+  margin: 0 0 var(--space-6);
+  color: var(--color-navy);
+  font-size: var(--text-brand);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-heading);
+}
+
+.title {
+  margin: 0 0 var(--space-8);
+  color: var(--color-navy);
+  font-size: var(--text-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-heading);
+}
+
+.body,
+.note {
+  margin: 0 0 var(--space-6);
+  max-width: 40rem;
+  color: var(--color-text-body);
+  font-size: var(--text-lg);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
