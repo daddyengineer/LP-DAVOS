@@ -21,15 +21,65 @@
 .urgency {
   background: var(--color-ink);
   color: var(--color-white);
-  text-align: center;
+  text-align: left;
   font-size: var(--text-urgency);
   font-weight: var(--font-weight-medium);
   line-height: var(--leading-body);
-  padding: var(--urgency-py) var(--page-gutter);
+  padding: var(--urgency-py) 0;
+  overflow: hidden;
+}
+
+.urgencyViewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.urgencyTrack {
+  display: flex;
+  width: max-content;
+  animation: urgency-scroll 22s linear infinite;
+}
+
+.urgency:hover .urgencyTrack {
+  animation-play-state: paused;
+}
+
+.urgencyItem {
+  flex: 0 0 auto;
+  padding-right: 3rem;
+  white-space: nowrap;
 }
 
 .urgencyDesktop {
   display: none;
+}
+
+@keyframes urgency-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .urgencyTrack {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .urgencyItem {
+    padding-right: var(--page-gutter);
+    padding-left: var(--page-gutter);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .urgencyItem[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .header {
@@ -498,6 +548,13 @@
   color: var(--color-white);
 }
 
+.permitAside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
 .feeCard {
   background: var(--color-surface-muted);
   border: var(--border-hairline) solid var(--color-border);
@@ -746,6 +803,8 @@
 .closingCtas {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -1119,8 +1178,7 @@
 
   .urgencyDesktop,
   .navLinks,
-  .nav .navQuote,
-  .priceTable {
+  .nav .navQuote {
     display: flex;
   }
 
@@ -1153,6 +1211,7 @@
   .heroCtas,
   .closingCtas {
     flex-direction: row;
+    justify-content: center;
   }
 
   .heroCtas .btnBlock,
@@ -1215,14 +1274,19 @@
     align-items: flex-start;
   }
 
+  .permitAside {
+    width: 320px;
+    flex: 0 0 320px;
+  }
+
   .feeCard {
-    width: 380px;
-    flex: 0 0 380px;
+    width: 100%;
+    flex: none;
   }
 
   .permitPhoto {
-    width: 381px;
-    margin-left: auto;
+    width: 100%;
+    margin-left: 0;
   }
 
   .steps {

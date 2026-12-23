@@ -5,6 +5,19 @@ import { useEffect, useState } from "react";
 import { anchors, nav, site, urgency } from "@/content";
 import styles from "@/app/landing.module.css";
 
+function UrgencyMarquee({ className, text }: { className: string; text: string }) {
+  return (
+    <div className={`${styles.urgencyViewport} ${className}`}>
+      <div className={styles.urgencyTrack}>
+        <span className={styles.urgencyItem}>{text}</span>
+        <span className={styles.urgencyItem} aria-hidden="true">
+          {text}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function SiteChrome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formActive, setFormActive] = useState(false);
@@ -28,8 +41,8 @@ export function SiteChrome() {
       </a>
       <div className={styles.header}>
         <div className={styles.urgency}>
-          <span className={styles.urgencyMobile}>{urgency.mobile}</span>
-          <span className={styles.urgencyDesktop}>{urgency.desktop}</span>
+          <UrgencyMarquee className={styles.urgencyMobile} text={urgency.mobile} />
+          <UrgencyMarquee className={styles.urgencyDesktop} text={urgency.desktop} />
         </div>
         <nav className={styles.nav} aria-label="Primary">
           <Link className={styles.brand} href="/">
