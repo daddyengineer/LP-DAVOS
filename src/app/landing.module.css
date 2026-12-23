@@ -1074,6 +1074,79 @@
   font-weight: var(--font-weight-medium);
 }
 
+.confettiOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confettiStage {
+  width: 100%;
+  height: 100%;
+}
+
+.successToast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 81;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 16px 16px 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--color-navy);
+  color: var(--color-white);
+  box-shadow: 0 12px 32px #0d265940;
+  pointer-events: auto;
+}
+
+.successTitle {
+  margin: 0 0 6px;
+  color: var(--color-white);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.successBody {
+  margin: 0;
+  color: var(--color-on-navy-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.successDismiss {
+  flex: 0 0 auto;
+  border: var(--border-strong) solid var(--color-white);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-white);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confettiOverlay {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .successToast {
+    top: auto;
+    right: 12px;
+    left: 12px;
+    bottom: 96px;
+    max-width: none;
+  }
+}
+
 .legalPage {
   max-width: 720px;
   margin: 0 auto;

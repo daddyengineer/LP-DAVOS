@@ -6,6 +6,7 @@ import { countries } from "@/content/countries";
 import { quoteForm } from "@/content";
 import { readConsent } from "@/lib/consent";
 import { trackEvent } from "@/lib/tracking";
+import { QuoteSuccess } from "@/components/QuoteSuccess";
 import styles from "@/app/landing.module.css";
 
 type ServiceId = (typeof quoteForm.services)[number]["id"];
@@ -13,7 +14,6 @@ type ServiceId = (typeof quoteForm.services)[number]["id"];
 type FormState = {
   fullName: string;
   company: string;
-  jobTitle: string;
   country: string;
   email: string;
   phone: string;
@@ -21,11 +21,8 @@ type FormState = {
   services: ServiceId[];
   arrivalAirport: string;
   arrivalDate: string;
-  arrivalTime: string;
-  arrivalFlight: string;
   departureAirport: string;
   departureDate: string;
-  departureFlight: string;
   serviceStart: string;
   serviceEnd: string;
   delegationSize: string;
@@ -42,7 +39,6 @@ type FormState = {
 const emptyForm: FormState = {
   fullName: "",
   company: "",
-  jobTitle: "",
   country: "",
   email: "",
   phone: "",
@@ -50,11 +46,8 @@ const emptyForm: FormState = {
   services: [],
   arrivalAirport: "",
   arrivalDate: "",
-  arrivalTime: "",
-  arrivalFlight: "",
   departureAirport: "",
   departureDate: "",
-  departureFlight: "",
   serviceStart: "",
   serviceEnd: "",
   delegationSize: "",
@@ -87,6 +80,7 @@ export function QuoteForm({
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
   const [started, setStarted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -179,10 +173,6 @@ export function QuoteForm({
     const next: Record<string, string> = {};
     if (!form.arrivalAirport) next.arrivalAirport = "Select an arrival airport.";
     if (!form.arrivalDate) next.arrivalDate = "Enter the arrival date.";
-    if (!form.arrivalTime) next.arrivalTime = "Enter the arrival time.";
-    if (form.arrivalAirport && form.arrivalAirport !== "Already in Davos" && !form.arrivalFlight.trim()) {
-      next.arrivalFlight = "Enter the arrival flight number.";
-    }
     if (!form.serviceStart) next.serviceStart = "Enter the service start date.";
     if (!form.serviceEnd) next.serviceEnd = "Enter the service end date.";
     if (form.serviceStart && form.serviceEnd && form.serviceEnd < form.serviceStart) {
@@ -226,6 +216,7 @@ export function QuoteForm({
     if (!validateStep2()) return;
     setSubmitting(true);
     setStatus("");
+    setSuccessMessage("");
     const params = new URLSearchParams(window.location.search);
     try {
       const response = await fetch("/api/quote", {
@@ -246,7 +237,7 @@ export function QuoteForm({
       });
       const data = (await response.json()) as { delivered?: boolean; message?: string };
       if (data.delivered) {
-        setStatus(data.message || quoteForm.received);
+        setSuccessMessage(data.message || quoteForm.received);
         trackEvent("quote_form_submit");
         try {
           if (
@@ -304,13 +295,6 @@ export function QuoteForm({
                 placeholder={quoteForm.placeholders.company}
                 error={errors.company}
                 onChange={(value) => update("company", value)}
-              />
-              <Field
-                id="jobTitle"
-                label={quoteForm.labels.jobTitle}
-                value={form.jobTitle}
-                placeholder={quoteForm.placeholders.jobTitle}
-                onChange={(value) => update("jobTitle", value)}
               />
               <div className={styles.field}>
                 <label htmlFor="country">{quoteForm.labels.country}</label>
@@ -414,26 +398,6 @@ export function QuoteForm({
                 error={errors.arrivalDate}
                 onChange={(value) => update("arrivalDate", value)}
               />
-              <Field
-                id="arrivalTime"
-                type="time"
-                label={quoteForm.labels.arrivalTime}
-                value={form.arrivalTime}
-                error={errors.arrivalTime}
-                onChange={(value) => update("arrivalTime", value)}
-              />
-              <Field
-                id="arrivalFlight"
-                label={
-                  form.arrivalAirport && form.arrivalAirport !== "Already in Davos"
-                    ? `${quoteForm.labels.arrivalFlight} *`
-                    : quoteForm.labels.arrivalFlight
-                }
-                value={form.arrivalFlight}
-                placeholder={quoteForm.placeholders.arrivalFlight}
-                error={errors.arrivalFlight}
-                onChange={(value) => update("arrivalFlight", value)}
-              />
               <div className={styles.field}>
                 <label htmlFor="departureAirport">{quoteForm.labels.departureAirport}</label>
                 <select
@@ -457,12 +421,6 @@ export function QuoteForm({
                 label={quoteForm.labels.departureDate}
                 value={form.departureDate}
                 onChange={(value) => update("departureDate", value)}
-              />
-              <Field
-                id="departureFlight"
-                label={quoteForm.labels.departureFlight}
-                value={form.departureFlight}
-                onChange={(value) => update("departureFlight", value)}
               />
               <Field
                 id="serviceStart"
@@ -600,6 +558,9 @@ export function QuoteForm({
           <p className={styles.formFoot}>{quoteForm.footnote}</p>
         </>
       )}
+      {successMessage ? (
+        <QuoteSuccess message={successMessage} onDismiss={() => setSuccessMessage("")} />
+      ) : null}
     </form>
   );
 }
