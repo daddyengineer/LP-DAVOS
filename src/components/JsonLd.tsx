@@ -33,28 +33,28 @@ export function JsonLd() {
           name: "Daily chauffeur in Davos (min. 3 days)",
           price: "1350",
           priceCurrency: site.currency,
-          description: `${prices.dailyLabel}, up to 12 hours and 100 km included. Davos permits billed separately.`,
+          description: `${prices.dailyLabel}, up to 12 hours and 100 km included. Prices include VAT. Davos permits billed separately.`,
         },
         {
           "@type": "Offer",
           name: "Full-week package, 18–22 January",
           price: "7900",
           priceCurrency: site.currency,
-          description: `${prices.fullWeek}, including two Zurich Airport transfers. Davos permits billed separately.`,
+          description: `${prices.fullWeek}, including two Zurich Airport transfers. Prices include VAT. Davos permits billed separately.`,
         },
         {
           "@type": "Offer",
           name: "Zurich Airport to Davos transfer",
           price: "890",
           priceCurrency: site.currency,
-          description: `${prices.zrh} one way. Davos permits billed separately.`,
+          description: `${prices.zrh} one way. Prices include VAT. Davos permits billed separately.`,
         },
         {
           "@type": "Offer",
           name: "Geneva Airport to Davos transfer",
           price: "1750",
           priceCurrency: site.currency,
-          description: `${prices.gva} one way. Davos permits billed separately.`,
+          description: `${prices.gva} one way. Prices include VAT. Davos permits billed separately.`,
         },
       ]
     : undefined;
@@ -74,7 +74,7 @@ export function JsonLd() {
           legalName: site.legalEntity,
         },
         description:
-          "Mercedes V-Class chauffeur service in Davos for 18–22 January 2027. Davos permits are billed separately.",
+          "Mercedes V-Class chauffeur service in Davos for 18–22 January 2027. Prices include VAT. Davos permits are billed separately.",
         ...(offers ? { offers } : {}),
       },
       {

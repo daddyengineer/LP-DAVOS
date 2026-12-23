@@ -135,16 +135,16 @@ export const facts = {
     },
     {
       label: "Daily chauffeur",
-      value: "CHF 1,350 per day (up to 12 hours, 100 km included).",
+      value: "CHF 1,350 per day (up to 12 hours, 100 km included). Prices include VAT.",
     },
     {
       label: "Full-week package (18–22 Jan)",
-      value: "CHF 7,900, incl. two Zurich Airport transfers.",
+      value: "CHF 7,900, incl. two Zurich Airport transfers. Prices include VAT.",
     },
     {
       label: "Airport transfers",
       value:
-        "Fixed one-way corridor allocations into Davos cover Zurich (ZRH, ~160 km, 2–2.5 hours, CHF 890) and Geneva (GVA, ~420 km, ~5 hours, CHF 1,750) under normal traffic conditions, and schedules should incorporate extra transit buffers during major event weeks.",
+        "Fixed one-way corridor allocations into Davos cover Zurich (ZRH, ~160 km, 2–2.5 hours, CHF 890) and Geneva (GVA, ~420 km, ~5 hours, CHF 1,750) under normal traffic conditions, and schedules should incorporate extra transit buffers during major event weeks. Prices include VAT.",
     },
     {
       label: "Davos permits",
@@ -160,7 +160,7 @@ export const facts = {
 export const packages = {
   heading: "Davos Packages, Built for Scale",
   footnote:
-    "All prices in CHF, per vehicle. Davos permits are billed separately: vehicle permit CHF 300 per vehicle and chauffeur permit CHF 150 per chauffeur. Extra hours, extra km and other airports are listed in your written quote. Your booking is confirmed by invoice.",
+    "All prices in CHF, per vehicle, and include VAT. Davos permits are billed separately: vehicle permit CHF 300 per vehicle and chauffeur permit CHF 150 per chauffeur. Extra hours, extra km and other airports are listed in your written quote. Your booking is confirmed by invoice.",
   cards: [
     {
       id: "daily",
@@ -174,7 +174,7 @@ export const packages = {
         "Extra hours: CHF 150 per hour · Extra km: CHF 3.50 per km",
       ],
       price: "CHF 1,350 / day",
-      priceNote: "excl. permits",
+      priceNote: "incl. VAT, excl. permits",
       featured: false,
     },
     {
@@ -191,7 +191,7 @@ export const packages = {
         "Optional extra day on 17 January: CHF 1,350",
       ],
       price: "CHF 7,900",
-      priceNote: "per vehicle, excl. permits",
+      priceNote: "per vehicle, incl. VAT, excl. permits",
       featured: true,
     },
     {
@@ -206,14 +206,14 @@ export const packages = {
         "Return transfers: same price per direction",
       ],
       price: "from CHF 890",
-      priceNote: "per vehicle, one way, excl. permits",
+      priceNote: "per vehicle, one way, incl. VAT, excl. permits",
       featured: false,
     },
   ],
 } as const;
 
 export const rateCard = {
-  heading: "Rate Card · CHF, Per V\u2011Class Allocation",
+  heading: "Rate Card · CHF, Per V\u2011Class Allocation · Prices include VAT",
   columns: ["Service", "Price (CHF)", "Included", "Notes"] as const,
   rows: [
     {
@@ -493,7 +493,7 @@ export const faq = {
     {
       question: "How much does a V-Class chauffeur in Davos cost during the event?",
       answer:
-        "Daily chauffeur service costs CHF 1,350 per day, including up to 12 hours and 100 km. Extra hours are CHF 150 per hour and extra km CHF 3.50 per km. The full-week package (18–22 January) is CHF 7,900 and includes two Zurich Airport transfers. All prices are in CHF, per vehicle, excluding Davos permits.",
+        "Daily chauffeur service costs CHF 1,350 per day, including up to 12 hours and 100 km. Extra hours are CHF 150 per hour and extra km CHF 3.50 per km. The full-week package (18–22 January) is CHF 7,900 and includes two Zurich Airport transfers. All prices are in CHF, per vehicle, include VAT, and exclude Davos permits.",
     },
     {
       question: "What are Davos permits and are they included?",
@@ -508,7 +508,7 @@ export const faq = {
     {
       question: "How much is a transfer from Zurich or Geneva Airport to Davos?",
       answer:
-        "Zurich Airport to Davos is CHF 890 per vehicle, one way, about 160 km and typically 2 to 2.5 hours in normal conditions. Geneva Airport to Davos is CHF 1,750 per vehicle, one way, about 420 km and around 5 hours. During event week, snow, traffic and checkpoints can add time. Davos permits are billed separately.",
+        "Zurich Airport to Davos is CHF 890 per vehicle, one way, about 160 km and typically 2 to 2.5 hours in normal conditions. Geneva Airport to Davos is CHF 1,750 per vehicle, one way, about 420 km and around 5 hours. During event week, snow, traffic and checkpoints can add time. These prices include VAT. Davos permits are billed separately.",
     },
     {
       question: "How far in advance should we book?",
