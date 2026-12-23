@@ -78,12 +78,8 @@
 @media (max-width: 1023px) {
   .banner,
   .settings {
-    position: static;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    width: auto;
-    margin: 0 var(--page-gutter) 16px;
+    position: fixed;
+    margin: 0;
   }
 
   .settings {
