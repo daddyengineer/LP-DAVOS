@@ -417,13 +417,11 @@ export const quoteForm = {
   placeholders: {
     fullName: "Jane Doe",
     company: "Organization name",
-    jobTitle: "e.g. Executive Assistant, Travel Manager",
     country: "Select country",
     email: "name@company.com",
     phone: "+1  ·  Phone number",
     arrivalAirport: "Zurich (ZRH) / Geneva (GVA) / Other / Already in Davos",
     arrivalDateTime: "dd/mm/yyyy  ·  hh:mm",
-    arrivalFlight: "e.g. LX 17 (for flight tracking)",
     departure: "Airport  ·  dd/mm/yyyy  ·  Flight",
     serviceDates: "Start date  →  End date (min. 3 days for disposal)",
     number: "Number",
@@ -435,7 +433,6 @@ export const quoteForm = {
   labels: {
     fullName: "Full name *",
     company: "Company / organization *",
-    jobTitle: "Job title",
     country: "Country of organization *",
     email: "Business email *",
     phone: "Phone / WhatsApp *",
@@ -443,11 +440,8 @@ export const quoteForm = {
     services: "Service needed *",
     arrivalAirport: "Arrival airport *",
     arrivalDate: "Arrival date *",
-    arrivalTime: "Arrival time *",
-    arrivalFlight: "Arrival flight number",
     departureAirport: "Departure airport",
     departureDate: "Departure date",
-    departureFlight: "Departure flight number",
     serviceStart: "Service start date *",
     serviceEnd: "Service end date *",
     delegationSize: "Delegation size (passengers) *",
@@ -468,6 +462,8 @@ export const quoteForm = {
     "This form is not connected to the quote inbox yet. Your details were not sent.",
   received:
     "Thank you. We received your request and will reply with a written quote in CHF within 2 hours.",
+  receivedTitle: "Quote request received",
+  dismissSuccess: "Dismiss",
   submitError: "Your details were not sent. Please try again.",
 } as const;
 

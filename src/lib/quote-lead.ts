@@ -116,10 +116,6 @@ export function validateLead(input: QuoteLeadInput) {
   }
   if (!input.arrivalAirport) return "Select an arrival airport.";
   if (!input.arrivalDate) return "Enter the arrival date.";
-  if (!input.arrivalTime) return "Enter the arrival time.";
-  if (input.arrivalAirport !== "Already in Davos" && !input.arrivalFlight) {
-    return "Enter the arrival flight number.";
-  }
   if (!input.serviceStart) return "Enter the service start date.";
   if (!input.serviceEnd) return "Enter the service end date.";
   if (input.serviceEnd < input.serviceStart) {
@@ -151,7 +147,7 @@ export function sheetRow(lead: QuoteLead, statuses: Record<string, string>) {
     lead.submittedAt,
     lead.fullName,
     lead.company,
-    lead.jobTitle,
+    "",
     lead.country,
     lead.email,
     lead.phone,
@@ -159,11 +155,11 @@ export function sheetRow(lead: QuoteLead, statuses: Record<string, string>) {
     lead.services.join(", "),
     lead.arrivalAirport,
     lead.arrivalDate,
-    lead.arrivalTime,
-    lead.arrivalFlight,
+    "",
+    "",
     lead.departureAirport,
     lead.departureDate,
-    lead.departureFlight,
+    "",
     lead.serviceStart,
     lead.serviceEnd,
     lead.delegationSize,
