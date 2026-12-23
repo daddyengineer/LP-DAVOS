@@ -9,7 +9,12 @@ import {
   readConsent,
   writeConsent,
 } from "@/lib/consent";
-import { syncTracking, trackEvent, type TrackingConfig } from "@/lib/tracking";
+import {
+  syncTracking,
+  trackAdsWhatsappConversion,
+  trackEvent,
+  type TrackingConfig,
+} from "@/lib/tracking";
 import styles from "./consent.module.css";
 
 function subscribe(onStoreChange: () => void) {
@@ -46,6 +51,7 @@ export function ConsentBanner({
   umamiScriptUrl,
   adsId,
   adsConversionLabel,
+  adsWhatsappConversionLabel,
 }: TrackingConfig) {
   const hydrated = useSyncExternalStore(
     subscribeHydrated,
@@ -68,6 +74,7 @@ export function ConsentBanner({
       umamiScriptUrl,
       adsId,
       adsConversionLabel,
+      adsWhatsappConversionLabel,
     };
     if (readConsent()) syncTracking(nextConfig);
 
@@ -82,7 +89,7 @@ export function ConsentBanner({
       window.removeEventListener("ticar:consent-open", reopen);
       window.removeEventListener("ticar:consent", onConsent);
     };
-  }, [umamiWebsiteId, umamiScriptUrl, adsId, adsConversionLabel]);
+  }, [umamiWebsiteId, umamiScriptUrl, adsId, adsConversionLabel, adsWhatsappConversionLabel]);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -92,7 +99,10 @@ export function ConsentBanner({
       if (!link) return;
       const href = link.getAttribute("href") ?? "";
       if (href === "#quote" || href.endsWith("#quote")) trackEvent("request_quote_click");
-      if (href.includes("wa.me")) trackEvent("whatsapp_click");
+      if (href.includes("wa.me")) {
+        trackEvent("whatsapp_click");
+        trackAdsWhatsappConversion();
+      }
       if (href.startsWith("mailto:")) trackEvent("email_click");
       if (href.startsWith("tel:")) trackEvent("phone_click");
     };
@@ -107,6 +117,7 @@ export function ConsentBanner({
       umamiScriptUrl,
       adsId,
       adsConversionLabel,
+      adsWhatsappConversionLabel,
     });
     setSettingsOpen(false);
   }

@@ -5,7 +5,10 @@ export type TrackingConfig = {
   umamiScriptUrl: string;
   adsId: string;
   adsConversionLabel: string;
+  adsWhatsappConversionLabel: string;
 };
+
+let activeTrackingConfig: TrackingConfig | null = null;
 
 declare global {
   interface Window {
@@ -60,6 +63,7 @@ export function applyConsentMode(granted: boolean) {
 }
 
 export function syncTracking(config: TrackingConfig) {
+  activeTrackingConfig = config;
   const consent = readConsent();
   const analyticsAllowed = Boolean(consent?.analytics);
   const adsAllowed = Boolean(consent?.ads);
@@ -87,11 +91,20 @@ export function trackEvent(name: string) {
   window.umami?.track(name);
 }
 
-export function trackAdsConversion(config: TrackingConfig) {
+function fireAdsConversion(label: string) {
   const consent = readConsent();
   if (!consent?.ads) return;
-  if (!present(config.adsId) || !present(config.adsConversionLabel)) return;
+  const config = activeTrackingConfig;
+  if (!config || !present(config.adsId) || !present(label)) return;
   window.gtag?.("event", "conversion", {
-    send_to: `${config.adsId}/${config.adsConversionLabel}`,
+    send_to: `${config.adsId}/${label}`,
   });
+}
+
+export function trackAdsQuoteConversion() {
+  fireAdsConversion(activeTrackingConfig?.adsConversionLabel ?? "");
+}
+
+export function trackAdsWhatsappConversion() {
+  fireAdsConversion(activeTrackingConfig?.adsWhatsappConversionLabel ?? "");
 }

@@ -10,8 +10,9 @@ Tracking IDs are read from environment variables and are empty until provided:
 - `NEXT_PUBLIC_UMAMI_SCRIPT_URL`
 - `NEXT_PUBLIC_GOOGLE_ADS_ID`
 - `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL`
+- `NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_CONVERSION_LABEL`
 
-If a required ID or script URL is missing, that script stays off. See `.env.example`.
+If a required ID or script URL is missing, that script stays off. The quote conversion fires only after a successful quote submit. The WhatsApp conversion fires on a WhatsApp click. Both conversions stay off until ads consent. See `.env.example`.
 
 Quote delivery reads these environment variables and does not invent values:
 

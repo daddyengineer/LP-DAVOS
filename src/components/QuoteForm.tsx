@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { countries } from "@/content/countries";
 import { quoteForm } from "@/content";
-import { trackEvent } from "@/lib/tracking";
+import { trackAdsQuoteConversion, trackEvent } from "@/lib/tracking";
 import styles from "@/app/landing.module.css";
 
 type ServiceId = (typeof quoteForm.services)[number]["id"];
@@ -239,6 +239,7 @@ export function QuoteForm({ turnstileSiteKey = "" }: { turnstileSiteKey?: string
       if (data.delivered) {
         setStatus(data.message || quoteForm.received);
         trackEvent("quote_form_submit");
+        trackAdsQuoteConversion();
       } else {
         setStatus(data.message || quoteForm.unavailable);
       }
