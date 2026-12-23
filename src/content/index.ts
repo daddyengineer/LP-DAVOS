@@ -94,8 +94,6 @@ export const hero = {
   subheadLead: "Delegation Mobility, Engineered for Precision.",
   subhead:
     "Dedicated Mercedes V-Class and executive chauffeur allocations for US and Asian delegations, spanning Zurich and Geneva airport transfers, 3-day engagements, and full-week programs. Transparent written quotes; confirmed by invoice.",
-  trust:
-    "Powered by Travelkif · Written quotes in CHF · Permits itemized separately · Payment by invoice",
   illustration: {
     src: "/images/road-to-davos.png",
     alt: "Road to Davos illustration for 18–22 January 2027",
@@ -539,7 +537,7 @@ export const closingCta = {
     "Secure your private transport for Economic Forum, 18–22 January 2027",
   body: "Availability is limited during event week. Send your request today, receive a written quote in CHF, and confirm by invoice.",
   primary: "Request a Quote",
-  secondary: "WhatsApp / SMS / Email",
+  secondary: "Whatsapp now",
 } as const;
 
 export const footer = {
@@ -551,8 +549,8 @@ export const footer = {
   ],
   entityLine:
     "TICAR, powered by Travelkif · Travel Kif SAS · SIREN 834 298 242 · TVA FR52834298242",
-  contactLine:
-    "Contact: davos@ticar.com · US & CANADA +1 332 296 1375 · Whatsapp + 33 6 03 81 52 34",
+  emailButton: "wef@davos.transportinparis.com",
+  contactRest: "US & CANADA +1 332 296 1375 · Whatsapp + 33 6 03 81 52 34",
   disclaimer:
     "TICAR is an independent transport provider, powered by Travel Kif, and is not affiliated with, endorsed by, or an official partner of the World Economic Forum.",
   contacts: {

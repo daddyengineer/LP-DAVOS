@@ -56,7 +56,6 @@ export default function Home() {
                   {nav.whatsappCta}
                 </a>
               </div>
-              <p className={styles.trust}>{hero.trust}</p>
             </div>
             {publication.heroIllustration ? (
               <div className={styles.illustration}>
@@ -342,7 +341,14 @@ export default function Home() {
           </div>
           <div className={styles.footerLegal}>
             <p>{footer.entityLine}</p>
-            <p>{footer.contactLine}</p>
+            <p className={styles.footerContact}>
+              Contact:{" "}
+              <a className={styles.footerEmail} href={`mailto:${footer.emailButton}`}>
+                {footer.emailButton}
+              </a>
+              {" · "}
+              {footer.contactRest}
+            </p>
             <p className={styles.disclaimer}>{footer.disclaimer}</p>
           </div>
         </div>
