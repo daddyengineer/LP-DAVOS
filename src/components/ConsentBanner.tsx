@@ -112,13 +112,6 @@ export function ConsentBanner({
 
   function choose(accepted: boolean) {
     writeConsent(accepted, accepted);
-    syncTracking({
-      umamiWebsiteId,
-      umamiScriptUrl,
-      adsId,
-      adsConversionLabel,
-      adsWhatsappConversionLabel,
-    });
     setSettingsOpen(false);
   }
 
