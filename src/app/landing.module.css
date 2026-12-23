@@ -21,15 +21,65 @@
 .urgency {
   background: var(--color-ink);
   color: var(--color-white);
-  text-align: center;
+  text-align: left;
   font-size: var(--text-urgency);
   font-weight: var(--font-weight-medium);
   line-height: var(--leading-body);
-  padding: var(--urgency-py) var(--page-gutter);
+  padding: var(--urgency-py) 0;
+  overflow: hidden;
+}
+
+.urgencyViewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.urgencyTrack {
+  display: flex;
+  width: max-content;
+  animation: urgency-scroll 22s linear infinite;
+}
+
+.urgency:hover .urgencyTrack {
+  animation-play-state: paused;
+}
+
+.urgencyItem {
+  flex: 0 0 auto;
+  padding-right: 3rem;
+  white-space: nowrap;
 }
 
 .urgencyDesktop {
   display: none;
+}
+
+@keyframes urgency-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .urgencyTrack {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .urgencyItem {
+    padding-right: var(--page-gutter);
+    padding-left: var(--page-gutter);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .urgencyItem[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .header {
@@ -179,13 +229,6 @@
   flex-direction: column;
   gap: var(--space-5);
   margin-bottom: var(--space-8);
-}
-
-.trust {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
 }
 
 .illustration {
@@ -498,6 +541,13 @@
   color: var(--color-white);
 }
 
+.permitAside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
 .feeCard {
   background: var(--color-surface-muted);
   border: var(--border-hairline) solid var(--color-border);
@@ -746,6 +796,8 @@
 .closingCtas {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -802,6 +854,27 @@
   margin: 0;
   color: var(--color-text-body);
   font-size: var(--text-sm);
+}
+
+.footerContact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.footerEmail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: var(--border-strong) solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
 }
 
 .disclaimer {
@@ -1094,11 +1167,6 @@
     padding-bottom: 10px;
   }
 
-  .trust {
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
   .illustration {
     height: 184px;
   }
@@ -1119,8 +1187,7 @@
 
   .urgencyDesktop,
   .navLinks,
-  .nav .navQuote,
-  .priceTable {
+  .nav .navQuote {
     display: flex;
   }
 
@@ -1153,6 +1220,7 @@
   .heroCtas,
   .closingCtas {
     flex-direction: row;
+    justify-content: center;
   }
 
   .heroCtas .btnBlock,
@@ -1215,14 +1283,19 @@
     align-items: flex-start;
   }
 
+  .permitAside {
+    width: 320px;
+    flex: 0 0 320px;
+  }
+
   .feeCard {
-    width: 380px;
-    flex: 0 0 380px;
+    width: 100%;
+    flex: none;
   }
 
   .permitPhoto {
-    width: 381px;
-    margin-left: auto;
+    width: 100%;
+    margin-left: 0;
   }
 
   .steps {

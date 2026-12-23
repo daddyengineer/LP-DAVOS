@@ -56,7 +56,6 @@ export default function Home() {
                   {nav.whatsappCta}
                 </a>
               </div>
-              <p className={styles.trust}>{hero.trust}</p>
             </div>
             {publication.heroIllustration ? (
               <div className={styles.illustration}>
@@ -213,24 +212,26 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-              <aside className={styles.feeCard}>
-                <p className={styles.feeTitle}>{permits.feesTitle}</p>
-                {permits.fees.map((fee) => (
-                  <div key={fee.label} className={styles.feeRow}>
-                    <span>{fee.label}</span>
-                    <span>{fee.value}</span>
-                  </div>
-                ))}
-                <p className={styles.feeNote}>{permits.feesNote}</p>
-              </aside>
-            </div>
-            <div className={styles.permitPhoto} style={{ marginTop: 24 }}>
-              <Image
-                src={permits.image.src}
-                alt={permits.image.alt}
-                width={permits.image.width}
-                height={permits.image.height}
-              />
+              <div className={styles.permitAside}>
+                <aside className={styles.feeCard}>
+                  <p className={styles.feeTitle}>{permits.feesTitle}</p>
+                  {permits.fees.map((fee) => (
+                    <div key={fee.label} className={styles.feeRow}>
+                      <span>{fee.label}</span>
+                      <span>{fee.value}</span>
+                    </div>
+                  ))}
+                  <p className={styles.feeNote}>{permits.feesNote}</p>
+                </aside>
+                <div className={styles.permitPhoto}>
+                  <Image
+                    src={permits.image.src}
+                    alt={permits.image.alt}
+                    width={permits.image.width}
+                    height={permits.image.height}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -316,9 +317,9 @@ export default function Home() {
             <a className={`${styles.btn} ${styles.btnWhite} ${styles.btnBlock}`} href={anchors.quote}>
               {closingCta.primary}
             </a>
-            <Link className={`${styles.btn} ${styles.btnWhite} ${styles.btnBlock}`} href="/contact">
+            <a className={`${styles.btn} ${styles.btnWhite} ${styles.btnBlock}`} href={whatsappHref}>
               {closingCta.secondary}
-            </Link>
+            </a>
           </div>
         </section>
       </main>
@@ -340,7 +341,14 @@ export default function Home() {
           </div>
           <div className={styles.footerLegal}>
             <p>{footer.entityLine}</p>
-            <p>{footer.contactLine}</p>
+            <p className={styles.footerContact}>
+              Contact:{" "}
+              <a className={styles.footerEmail} href={`mailto:${footer.emailButton}`}>
+                {footer.emailButton}
+              </a>
+              {" · "}
+              {footer.contactRest}
+            </p>
             <p className={styles.disclaimer}>{footer.disclaimer}</p>
           </div>
         </div>
