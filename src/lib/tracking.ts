@@ -91,20 +91,23 @@ export function trackEvent(name: string) {
   window.umami?.track(name);
 }
 
-function fireAdsConversion(label: string) {
-  const consent = readConsent();
-  if (!consent?.ads) return;
-  const config = activeTrackingConfig;
-  if (!config || !present(config.adsId) || !present(label)) return;
-  window.gtag?.("event", "conversion", {
-    send_to: `${config.adsId}/${label}`,
-  });
-}
-
-export function trackAdsQuoteConversion() {
-  fireAdsConversion(activeTrackingConfig?.adsConversionLabel ?? "");
+function fireAdsConversion(adsId: string, label: string) {
+  try {
+    const consent = readConsent();
+    if (!consent?.ads) return;
+    if (!present(adsId) || !present(label)) return;
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", "conversion", {
+      send_to: `${adsId}/${label}`,
+    });
+  } catch {
+    // Conversion must never break the quote form or WhatsApp click.
+  }
 }
 
 export function trackAdsWhatsappConversion() {
-  fireAdsConversion(activeTrackingConfig?.adsWhatsappConversionLabel ?? "");
+  fireAdsConversion(
+    activeTrackingConfig?.adsId ?? "",
+    activeTrackingConfig?.adsWhatsappConversionLabel ?? "",
+  );
 }

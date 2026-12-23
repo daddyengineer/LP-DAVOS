@@ -4,7 +4,8 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { countries } from "@/content/countries";
 import { quoteForm } from "@/content";
-import { trackAdsQuoteConversion, trackEvent } from "@/lib/tracking";
+import { readConsent } from "@/lib/consent";
+import { trackEvent } from "@/lib/tracking";
 import styles from "@/app/landing.module.css";
 
 type ServiceId = (typeof quoteForm.services)[number]["id"];
@@ -73,7 +74,15 @@ function daysBetween(start: string, end: string) {
   return Math.round((endDate.getTime() - startDate.getTime()) / 86400000) + 1;
 }
 
-export function QuoteForm({ turnstileSiteKey = "" }: { turnstileSiteKey?: string }) {
+export function QuoteForm({
+  turnstileSiteKey = "",
+  adsId = "",
+  adsConversionLabel = "",
+}: {
+  turnstileSiteKey?: string;
+  adsId?: string;
+  adsConversionLabel?: string;
+}) {
   const [step, setStep] = useState<1 | 2>(1);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -239,7 +248,20 @@ export function QuoteForm({ turnstileSiteKey = "" }: { turnstileSiteKey?: string
       if (data.delivered) {
         setStatus(data.message || quoteForm.received);
         trackEvent("quote_form_submit");
-        trackAdsQuoteConversion();
+        try {
+          if (
+            readConsent()?.ads &&
+            adsId.trim() &&
+            adsConversionLabel.trim() &&
+            typeof window.gtag === "function"
+          ) {
+            window.gtag("event", "conversion", {
+              send_to: `${adsId}/${adsConversionLabel}`,
+            });
+          }
+        } catch {
+          // Conversion must never break a successful quote submit.
+        }
       } else {
         setStatus(data.message || quoteForm.unavailable);
       }

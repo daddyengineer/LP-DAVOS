@@ -294,7 +294,11 @@ export default function Home() {
           <div className={styles.quoteInner}>
             <h2 className={styles.h2}>{quoteForm.heading}</h2>
             <p className={styles.quoteIntro}>{quoteForm.intro}</p>
-            <QuoteForm turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ""} />
+            <QuoteForm
+              turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ""}
+              adsId={process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() ?? ""}
+              adsConversionLabel={process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL?.trim() ?? ""}
+            />
           </div>
         </section>
 
